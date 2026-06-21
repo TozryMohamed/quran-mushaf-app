@@ -67,6 +67,72 @@ function App() {
       page: "Page",
       to: "→",
       source: "Source"
+    },
+    // ✅ AJOUT DE L'ANGLAIS
+    eng: {
+      title: "📖 The Quran",
+      subtitle: "Interactive Mushaf Experience",
+      filters: "🔍 Filter Reciters",
+      language: "🌐 Language",
+      rewaya: "📖 Rewaya",
+      allRewayas: "All Rewayas",
+      reciters: "🎙️ Reciter",
+      surahs: "📜 Surah",
+      selectReciter: "-- Select a Reciter --",
+      selectSurah: "-- Select a Surah --",
+      playing: "📢 Now Playing",
+      change: "🔄 Change",
+      found: "reciters",
+      noSelection: "👆 Select a reciter and a surah to listen",
+      makki: "Makki",
+      madani: "Madani",
+      page: "Page",
+      to: "to",
+      source: "Source"
+    },
+    // ✅ AJOUT DE L'ESPAGNOL
+    es: {
+      title: "📖 El Corán",
+      subtitle: "Experiencia interactiva del Mushaf",
+      filters: "🔍 Filtrar recitadores",
+      language: "🌐 Idioma",
+      rewaya: "📖 Riwaya",
+      allRewayas: "Todas las riwayas",
+      reciters: "🎙️ Recitador",
+      surahs: "📜 Sura",
+      selectReciter: "-- Seleccione un recitador --",
+      selectSurah: "-- Seleccione una sura --",
+      playing: "📢 Reproduciendo",
+      change: "🔄 Cambiar",
+      found: "recitadores",
+      noSelection: "👆 Seleccione un recitador y una sura para escuchar",
+      makki: "Makki",
+      madani: "Madani",
+      page: "Página",
+      to: "a",
+      source: "Fuente"
+    },
+    // ✅ AJOUT DE L'ALLEMAND
+    de: {
+      title: "📖 Der Koran",
+      subtitle: "Interaktive Mushaf-Erfahrung",
+      filters: "🔍 Rezitierer filtern",
+      language: "🌐 Sprache",
+      rewaya: "📖 Rewaya",
+      allRewayas: "Alle Rewayas",
+      reciters: "🎙️ Rezitierer",
+      surahs: "📜 Sure",
+      selectReciter: "-- Wählen Sie einen Rezitierer --",
+      selectSurah: "-- Wählen Sie eine Sure --",
+      playing: "📢 Wiedergabe",
+      change: "🔄 Ändern",
+      found: "Rezitierer",
+      noSelection: "👆 Wählen Sie einen Rezitierer und eine Sure zum Hören",
+      makki: "Makki",
+      madani: "Madani",
+      page: "Seite",
+      to: "bis",
+      source: "Quelle"
     }
   };
 
