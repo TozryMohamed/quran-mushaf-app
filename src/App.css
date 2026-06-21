@@ -1,38 +1,228 @@
-.App {
-  text-align: center;
+/* Reset global */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #fcf9f2;
+  color: #1e293b;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Container principal */
+.app-container { min-height: 100vh; display: flex; flex-direction: column; width: 100%; }
+
+/* ================= HEADER ================= */
+.app-header {
+  background: linear-gradient(135deg, #1a472a, #2d6a4f);
+  color: #f0ead6; padding: 2rem 1rem; text-align: center; width: 100%;
+}
+.app-header h1 { font-size: 2.2rem; margin-bottom: 0.3rem; font-weight: 700; }
+.app-header p { opacity: 0.9; font-size: 1rem; }
+
+/* ================= MAIN ================= */
+.app-main { flex: 1; padding: 2rem; width: 100%; max-width: 100%; margin: 0 auto; }
+
+/* ================= FILTRES ================= */
+.filters-section {
+  background: #fdfaf3; padding: 1.5rem 2rem; border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.04); margin-bottom: 2rem;
+  border: 1px solid #d4c9b3; width: 100%;
+}
+.filters-section h3 {
+  margin-bottom: 1.5rem; color: #1a472a; font-size: 1.2rem;
+  display: flex; align-items: center; gap: 10px;
+  width: 100%; justify-content: flex-end; text-align: right;
+}
+.filters-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 1.5rem; width: 100%; }
+.filter-group { display: flex; flex-direction: column; gap: 0.5rem; width: 100%; }
+.filter-group label {
+  font-weight: 600; font-size: 0.9rem; color: #3e2723;
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  justify-content: flex-end; text-align: right; direction: rtl;
+}
+.filter-select {
+  padding: 0.8rem 1rem; border: 2px solid #d4c9b3; border-radius: 12px;
+  font-size: 0.95rem; background: #ffffff; transition: all 0.2s ease;
+  cursor: pointer; width: 100%; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: left 1rem center;
+  padding-right: 2.8rem;
+}
+.filter-select:focus { outline: none; border-color: #2d6a4f; box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.15); }
+.filter-select:hover { border-color: #2d6a4f; }
+.filters-actions { display: flex; justify-content: flex-end; padding-top: 1rem; border-top: 1px solid #d4c9b3; }
+.results-count { background: #e8e6e1; padding: 0.3rem 1.2rem; border-radius: 20px; font-weight: 600; color: #1a472a; font-size: 0.9rem; }
+
+/* ================= SÉLECTION ================= */
+.selection-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem; width: 100%; }
+.selection-grid .filter-group { background: #ffffff; padding: 1.2rem 1.5rem; border-radius: 12px; border: 1px solid #d4c9b3; box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
+.selection-grid .filter-group label { font-size: 1rem; color: #1a472a; width: 100%; justify-content: flex-end; text-align: right; }
+
+/* ================= PLAYER ================= */
+.player-section { background: #fdfaf3; border-radius: 20px; padding: 2rem; box-shadow: 0 6px 24px rgba(0,0,0,0.04); border: 1px solid #d4c9b3; width: 100%; margin-bottom: 2rem; }
+.surah-info-card { background: #f4efe4; border-radius: 12px; padding: 1rem 1.5rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; border-left: 5px solid #2d6a4f; }
+.surah-info-item { display: flex; align-items: center; gap: 8px; font-size: 0.95rem; color: #3e2723; }
+.surah-info-item strong { color: #1a472a; }
+.surah-badge { padding: 0.2rem 0.8rem; border-radius: 20px; font-size: 0.75rem; font-weight: 700; color: white; }
+.surah-badge.makki { background: #16a34a; }
+.surah-badge.madani { background: #2563eb; }
+
+/* LECTEUR AUDIO */
+.audio-wrapper { background: #f4efe4; padding: 1rem; border-radius: 12px; margin-bottom: 2rem; border: 1px solid #d4c9b3; }
+.audio-player { background: #ffffff; border-radius: 12px; padding: 1.2rem 1.5rem; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02); }
+.player-controls { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+.play-btn { width: 48px; height: 48px; border-radius: 50%; border: none; background: #2d6a4f; color: white; font-size: 1.2rem; cursor: pointer; transition: 0.2s; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.play-btn:hover { transform: scale(1.05); box-shadow: 0 4px 12px rgba(45, 106, 79, 0.3); }
+.play-btn.playing { background: #dc2626; }
+.progress-container { flex: 1; min-width: 120px; }
+.progress-bar { width: 100%; height: 6px; background: #e2e8f0; border-radius: 4px; cursor: pointer; position: relative; }
+.progress-bar:hover { height: 8px; }
+.progress-fill { height: 100%; background: #2d6a4f; border-radius: 4px; transition: width 0.1s; }
+.time-display { display: flex; justify-content: space-between; font-size: 0.75rem; color: #64748b; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.volume-control { display: flex; align-items: center; gap: 0.5rem; min-width: 100px; }
+.volume-slider { width: 80px; height: 4px; -webkit-appearance: none; background: #e2e8f0; border-radius: 2px; outline: none; }
+.volume-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #2d6a4f; cursor: pointer; }
+.volume-slider::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #2d6a4f; cursor: pointer; border: none; }
+.audio-error { text-align: center; padding: 1.5rem; color: #dc2626; }
+.audio-error button { background: #dc2626; color: white; border: none; padding: 0.4rem 1.5rem; border-radius: 20px; cursor: pointer; margin-top: 0.5rem; }
+
+/* ================= 🏆 MUSHAF (PLEINE LARGEUR + TAILLE STANDARD) ================= */
+.mushaf-container { margin-top: 1rem; display: flex; justify-content: center; width: 100%; }
+
+.mushaf-page {
+  background: #fcf9f2; padding: 2.5rem 3rem; border-radius: 16px;
+  box-shadow: inset 0 0 30px rgba(0,0,0,0.02);
+  direction: rtl; text-align: center;
+  width: 100%; max-width: 100%; /* ✅ Pleine largeur */
+  border: 1px solid #e8e2d5;
+  font-family: 'Amiri', 'Traditional Arabic', serif;
+  max-height: 600px; overflow-y: auto;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* En-tête de la sourate */
+.surah-header { margin-bottom: 2rem; border-bottom: 1px solid #d4c9b3; padding-bottom: 0.8rem; }
+.surah-header-name { font-size: 1.8rem; color: #1a472a; font-weight: 700; }
+
+/* Basmala */
+.basmala { font-size: 1.6rem; color: #1a472a; margin-bottom: 2rem; font-weight: 700; }
+
+/* 🎯 Ligne du verset (Ayah) - TAILLE STANDARD */
+.ayah-line {
+  display: flex; align-items: center; justify-content: center;
+  gap: 1rem; padding: 0.5rem 0;
+  font-size: 1.5rem; /* ✅ Taille standard */
+  line-height: 2; color: #1e293b; width: 100%;
+}
+.ayah-text { font-weight: 500; flex: 1; text-align: justify; text-align-last: center; letter-spacing: 0.02em; }
+
+/* 🏆 ROSACE (Taille standard) */
+.ayah-rosace {
+  background: transparent; color: #1a472a;
+  width: 32px; height: 32px; border: 2px solid #2d6a4f; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; font-weight: 700; flex-shrink: 0; font-family: sans-serif;
+  box-shadow: 0 0 0 3px #fcf9f2, 0 0 0 5px #d4c9b3;
+  margin-left: 8px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.no-selection { text-align: center; color: #8d7d6b; padding: 3rem 0; font-size: 1.1rem; }
+
+/* ================= FOOTER ================= */
+.app-footer { background: #1a472a; color: #f0ead6; text-align: center; padding: 1.2rem; width: 100%; margin-top: auto; border-top: 2px solid #2d6a4f; }
+.app-footer a { color: #f0ead6; text-decoration: underline; transition: opacity 0.2s; }
+.app-footer a:hover { opacity: 0.8; }
+
+/* Scrollbar */
+.mushaf-page::-webkit-scrollbar { width: 8px; }
+.mushaf-page::-webkit-scrollbar-track { background: #e8e2d5; border-radius: 8px; }
+.mushaf-page::-webkit-scrollbar-thumb { background: #2d6a4f; border-radius: 8px; }
+
+/* Loading */
+.loading-container, .error-container { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; width: 100%; text-align: center; }
+.loading-spinner { width: 40px; height: 40px; border: 4px solid #e8e2d5; border-top: 4px solid #2d6a4f; border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 1rem; }
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1024px) { 
+  .app-main { padding: 1.5rem; } 
+  .filters-grid, .selection-grid { grid-template-columns: 1fr 1fr; gap: 1.5rem; } 
 }
 
-.App-link {
-  color: #61dafb;
+@media (max-width: 768px) {
+  .app-main { padding: 1rem; }
+  .filters-grid, .selection-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .filters-section { padding: 1.2rem; }
+  .surah-info-card { flex-direction: column; align-items: flex-start; }
+  .mushaf-page { padding: 1.5rem; max-height: 400px; }
+  .ayah-line { font-size: 1.3rem; gap: 0.8rem; padding: 0.4rem 0; }
+  .ayah-rosace { width: 28px; height: 28px; font-size: 0.75rem; border-width: 1.5px; }
+  .basmala { font-size: 1.4rem; }
+  .surah-header-name { font-size: 1.4rem; }
+  .app-header h1 { font-size: 1.8rem; }
+  .app-header p { font-size: 0.9rem; }
+  .player-controls { flex-direction: column; gap: 0.8rem; }
+  .progress-container { width: 100%; }
+  .volume-control { width: 100%; justify-content: center; }
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+@media (max-width: 480px) {
+  .app-main { padding: 0.8rem; }
+  .filters-section { padding: 1rem; }
+  .player-section { padding: 1rem; }
+  .mushaf-page { padding: 1rem; max-height: 300px; }
+  .ayah-line { font-size: 1.1rem; gap: 0.5rem; padding: 0.3rem 0; }
+  .ayah-rosace { width: 24px; height: 24px; font-size: 0.65rem; }
+  .basmala { font-size: 1.2rem; }
+  .surah-header-name { font-size: 1.2rem; }
+}
+
+
+/* Style unifié des Selects */
+.filter-select {
+  padding: 0.8rem 1rem;
+  border: 2px solid #d4c9b3;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  background: #ffffff;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  width: 100%;
+  
+  /* 🟢 SUPPRESSION DE LA FLÈCHE PAR DÉFAUT */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+
+  /* 🟢 CRÉATION DE NOTRE PROPRE FLÈCHE (En SVG) */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  
+  /* 🟢 POSITIONNER LA FLÈCHE À DROITE (Pour le RTL) */
+  background-repeat: no-repeat;
+  background-position: right 1rem center; /* Ici : "right" pousse la flèche à droite */
+  background-size: 16px;
+  
+  /* 🟢 AJOUT D'UNE MARGE POUR QUE LE TEXTE NE TAPE PAS LA FLÈCHE */
+  padding-left: 1rem;
+  padding-right: 2.8rem; /* Espace à droite pour la flèche */
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: #2d6a4f;
+  box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.15);
+}
+.filter-select:hover {
+  border-color: #2d6a4f;
+}
+
+/* Au cas où vous avez une classe .selector-input (pour vos anciens composants) */
+.selector-input {
+  /* Reprendre les mêmes règles ci-dessus pour assurer l'alignement */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 16px;
+  padding-right: 2.8rem;
 }

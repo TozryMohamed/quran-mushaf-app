@@ -1,0 +1,113 @@
+/* src/components/Selector.css */
+
+.selector-container {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  /* ✅ CORRECTION RTL */
+  direction: rtl;
+  text-align: right;
+  width: 100%;
+}
+
+.selector-container label {
+  font-weight: 600;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  /* ✅ CORRECTION RTL : Pousse l'icône et le texte vers la droite */
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.selector-icon {
+  font-size: 1.3rem;
+}
+
+.selector-input {
+  padding: 0.8rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: #fafafa;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  width: 100%;
+  /* ✅ CORRECTION RTL : Le texte dans la liste déroulante s'aligne à droite */
+  text-align: right;
+}
+
+.selector-input:hover {
+  border-color: #667eea;
+}
+
+.selector-input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+}
+
+@media (max-width: 768px) {
+  .selector-container {
+    padding: 1rem;
+  }
+}
+
+
+
+/* Style unifié des Selects */
+.filter-select {
+  padding: 0.8rem 1rem;
+  border: 2px solid #d4c9b3;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  background: #ffffff;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  width: 100%;
+  
+  /* 🟢 SUPPRESSION DE LA FLÈCHE PAR DÉFAUT */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+
+  /* 🟢 CRÉATION DE NOTRE PROPRE FLÈCHE (En SVG) */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  
+  /* 🟢 POSITIONNER LA FLÈCHE À DROITE (Pour le RTL) */
+  background-repeat: no-repeat;
+  background-position: right 1rem center; /* Ici : "right" pousse la flèche à droite */
+  background-size: 16px;
+  
+  /* 🟢 AJOUT D'UNE MARGE POUR QUE LE TEXTE NE TAPE PAS LA FLÈCHE */
+  padding-left: 1rem;
+  padding-right: 2.8rem; /* Espace à droite pour la flèche */
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: #2d6a4f;
+  box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.15);
+}
+.filter-select:hover {
+  border-color: #2d6a4f;
+}
+
+/* Au cas où vous avez une classe .selector-input (pour vos anciens composants) */
+.selector-input {
+  /* Reprendre les mêmes règles ci-dessus pour assurer l'alignement */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 16px;
+  padding-right: 2.8rem;
+}
